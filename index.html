@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepika T — Research Operations & Technical Content Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #14171F;
+    --ink-soft: #383D48;
+    --paper: #E9EDEF;
+    --paper-alt: #F6F7F4;
+    --oxblood: #7A1F2B;
+    --oxblood-soft: rgba(122,31,43,0.12);
+    --teal: #1F6F6B;
+    --rule: #C7CBC5;
+    --serif: 'Newsreader', serif;
+    --sans: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height:1.55;
+    cursor:none;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background: var(--oxblood); color:var(--paper-alt); }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- custom cursor ---------- */
+  .cur-dot, .cur-ring{
+    position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .cur-dot{ width:6px; height:6px; background: var(--oxblood); }
+  .cur-ring{
+    width:34px; height:34px;
+    border:1px solid var(--oxblood);
+    transition: width .25s ease, height .25s ease, border-radius .25s ease, border-color .25s ease, opacity .2s ease;
+  }
+  .cur-ring.link{
+    width:64px; height:26px;
+    border-radius:3px;
+    border-color: var(--teal);
+  }
+  body.touch .cur-dot, body.touch .cur-ring{ display:none; }
+  body.touch{ cursor:auto; }
+
+  @media (prefers-reduced-motion: reduce){
+    .cur-dot,.cur-ring{ display:none; }
+    body{ cursor:auto; }
+  }
+
+  /* ---------- layout shells ---------- */
+  .rail{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .rule{ height:1px; background:var(--rule); border:none; }
+
+  section{ padding: 88px 0; }
+  section + section{ border-top:1px solid var(--rule); }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px; height:1px; background:var(--oxblood);
+  }
+
+  h2.head{
+    font-family: var(--serif);
+    font-weight:500;
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 34px;
+    letter-spacing: -0.01em;
+  }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    background: var(--ink);
+    color: var(--paper-alt);
+    padding: 40px 0 0;
+  }
+  .masthead-bar{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family: var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color: #9BA3AE;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .masthead-bar span.hi{ color: #D9A9A0; }
+
+  .hero{
+    display:grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 48px;
+    align-items:center;
+    padding: 56px 0 64px;
+  }
+  .hero h1{
+    font-family: var(--serif);
+    font-weight:500;
+    font-size: clamp(40px, 6.4vw, 72px);
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:#D9A9A0;
+    font-weight:500;
+  }
+  .hero .role{
+    font-family: var(--mono);
+    font-size:14px;
+    letter-spacing:.06em;
+    margin-top:18px;
+    color:#C7CDD6;
+  }
+  .hero .dek{
+    margin-top:22px;
+    max-width: 46ch;
+    color:#B9C0C9;
+    font-size:16px;
+  }
+  .hero .cta-row{
+    display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    padding: 13px 22px;
+    border:1px solid rgba(255,255,255,0.3);
+    display:inline-block;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn.primary{ background: var(--oxblood); border-color: var(--oxblood); color:#fff; }
+  .btn.primary:hover{ background:#93242F; }
+  .btn:not(.primary):hover{ border-color:#fff; }
+
+  .portrait-wrap{
+    display:flex; justify-content:center;
+  }
+  .portrait{
+    width: 230px; height: 230px; border-radius:50%;
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(160deg, #262B36, #14171F);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .portrait::after{
+    content:'';
+    position:absolute; inset:-9px;
+    border-radius:50%;
+    border: 1px solid var(--oxblood);
+    border-top-color: transparent;
+    border-right-color: transparent;
+  }
+  .portrait img{
+    width:100%; height:100%; object-fit:cover; border-radius:50%;
+  }
+  .portrait .mono-init{
+    font-family: var(--serif); font-size:64px; color:#D9A9A0; font-style:italic;
+  }
+
+  .masthead-foot{
+    display:flex; justify-content:space-between;
+    font-family: var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    color:#7C838D;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ---------- abstract ---------- */
+  .abstract p{ font-size:17px; max-width:66ch; color: var(--ink-soft); }
+  .abstract p + p{ margin-top:16px; }
+
+  /* ---------- experience ---------- */
+  .entry{ display:grid; grid-template-columns: 190px 1fr; gap:28px; padding: 30px 0; }
+  .entry + .entry{ border-top:1px dashed var(--rule); }
+  .entry .meta{ font-family:var(--mono); font-size:12px; color: var(--ink-soft); }
+  .entry .meta .dur{ display:block; margin-top:6px; color: var(--teal); }
+  .entry h3{ font-family:var(--serif); font-weight:500; font-size:21px; margin-bottom:12px; }
+  .entry ul{ padding-left:18px; color: var(--ink-soft); font-size:15px; }
+  .entry ul li{ margin-bottom:8px; }
+  .entry ul li::marker{ color: var(--oxblood); }
+
+  /* ---------- skills ---------- */
+  .grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap:40px; }
+  .skill-cat{ margin-bottom:22px; }
+  .skill-cat h4{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--teal); margin-bottom:12px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family: var(--mono); font-size:12.5px;
+    padding: 7px 12px;
+    background: var(--paper-alt);
+    border:1px solid var(--rule);
+    border-radius:2px;
+  }
+  .comp-list{ list-style:none; }
+  .comp-list li{
+    padding: 10px 0;
+    border-bottom:1px dashed var(--rule);
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:15px;
+  }
+  .comp-list li span.tag{ font-family:var(--mono); font-size:11px; color:var(--oxblood); }
+
+  /* ---------- publication ---------- */
+  .pub-card{
+    background: var(--paper-alt);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--oxblood);
+    padding: 28px 30px;
+  }
+  .pub-card .cite-no{
+    font-family: var(--mono); color: var(--oxblood); font-size:13px; margin-bottom:10px; display:block;
+  }
+  .pub-card h3{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:20px; margin-bottom:10px; }
+  .pub-card p{ font-size:14.5px; color:var(--ink-soft); }
+
+  .project-card{ margin-top:26px; }
+  .project-card h3{ font-family:var(--serif); font-weight:500; font-size:19px; margin-bottom:10px; }
+  .project-card p{ font-size:15px; color:var(--ink-soft); max-width: 68ch; }
+
+  /* ---------- education ---------- */
+  .edu-row{ display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px dashed var(--rule); font-size:15px; }
+  .edu-row:last-child{ border-bottom:none; }
+  .edu-row .sc{ color: var(--ink-soft); font-size:13px; }
+  .edu-row .grade{ font-family:var(--mono); color:var(--teal); font-size:13px; white-space:nowrap; padding-left:20px; }
+
+  /* ---------- contact ---------- */
+  .contact{ background: var(--ink); color:var(--paper-alt); }
+  .contact h2.head{ color:var(--paper-alt); }
+  .contact .eyebrow{ color:#D9A9A0; }
+  .contact .eyebrow::before{ background:#D9A9A0; }
+  .contact-grid{ display:flex; gap:60px; flex-wrap:wrap; }
+  .contact-grid a.line{
+    font-family: var(--mono); font-size:15px; display:block; margin-bottom:10px; color:#C7CDD6;
+  }
+  .contact-grid a.line:hover{ color:#D9A9A0; }
+  footer{
+    font-family: var(--mono); font-size:11px; color:#7C838D; text-align:center;
+    padding: 26px 0 40px; letter-spacing:.06em;
+  }
+
+  @media (max-width: 760px){
+    .hero{ grid-template-columns:1fr; text-align:left; }
+    .portrait-wrap{ justify-content:flex-start; }
+    .grid-2{ grid-template-columns:1fr; }
+    .entry{ grid-template-columns:1fr; gap:10px; }
+    section{ padding:60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cur-dot"></div>
+<div class="cur-ring"></div>
+
+<header class="masthead">
+  <div class="rail">
+    <div class="masthead-bar">
+      <span>Career Dossier <span class="hi">·</span> Vol. IV</span>
+      <span>Madurai, Tamil Nadu, IN</span>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Deepika T<br><em>Research &amp; Journal Operations</em></h1>
+        <div class="role">TEAM HEAD — RESEARCH WRITING &amp; JOURNAL DEPARTMENTS · S3 TECHNOLOGY</div>
+        <p class="dek">Three years turning client research briefs into published, peer-reviewed outcomes — leading teams of up to 30, running ML/DL project pipelines, and closing the loop from abstract to acceptance letter.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="Deepika-Resume.pdf" download>Download Résumé ↓</a>
+          <a class="btn" href="mailto:deepikakutty.td2001@gmail.com">Email</a>
+          <a class="btn" href="tel:+918124949800">Call</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <img src="deepika.jpeg" alt="Deepika T" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span class="mono-init" style="display:none;">DT</span>
+        </div>
+      </div>
+    </div>
+    <div class="masthead-foot rail" style="padding-left:0;padding-right:0;">
+      <span>B.Tech Information Technology · CGPA 8.88</span>
+      <span>1 Published Journal Paper</span>
+    </div>
+  </div>
+</header>
+
+<main class="rail">
+
+  <section class="abstract reveal">
+    <div class="eyebrow">Abstract</div>
+    <p>Results-driven IT graduate with three years of professional experience across research project management, academic content development, team leadership, journal publication coordination, quality assurance, and project operations.</p>
+    <p>Experienced leading cross-functional teams — assigning and monitoring tasks, coordinating with developers, managing client requirements, evaluating project quality, and maintaining performance reporting in Microsoft Excel.</p>
+  </section>
+
+  <section class="experience reveal">
+    <h2 class="head">Experience</h2>
+
+    <div class="entry">
+      <div class="meta">S3 Technology<span class="dur">Team Head · 1 Yr</span></div>
+      <div>
+        <h3>Research &amp; Journal Operations</h3>
+        <ul>
+          <li>Led the Research Writing and Journal departments, owning execution end to end across 10–15 direct team members and three Team Leads managing ~30 people.</li>
+          <li>Ran the full journal publication workflow — submission, editor correspondence on revisions and licensing, proof corrections, through to acceptance.</li>
+          <li>Set project titles, abstracts, and journal selection against client requirements and research scope.</li>
+          <li>Performed final quality review before delivery and prepared weekly/monthly team performance reports in Excel.</li>
+          <li>Trained new hires on workflow and quality standards; supported hiring and onboarding.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">S3 Technology<span class="dur">Team Lead · 1 Yr</span></div>
+      <div>
+        <h3>Research Writing Department</h3>
+        <ul>
+          <li>Led ~10 Research Writers — assigning projects, tracking daily progress, and reviewing client requirements against deliverables.</li>
+          <li>Aligned project methodology with developers on suitable ML/DL algorithms before implementation.</li>
+          <li>Ran quality checks pre-submission and weekly/monthly performance evaluations via Excel dashboards.</li>
+          <li>Tracked completion timelines using CRM and manual methods; resolved cross-team issues.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">S3 Technology<span class="dur">Research Writer · 1 Yr</span></div>
+      <div>
+        <h3>Computer Science Research</h3>
+        <ul>
+          <li>Developed research projects across ML, DL, and AI domains — literature survey through algorithm selection.</li>
+          <li>Authored full project documentation: Abstract, Introduction, Methodology, Result Analysis, Conclusion.</li>
+          <li>Maintained plagiarism-free, high-quality documentation in collaboration with developers on technical feasibility.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills reveal">
+    <h2 class="head">Methods &amp; Competencies</h2>
+    <div class="grid-2">
+      <div>
+        <div class="skill-cat">
+          <h4>Project Management</h4>
+          <div class="chip-row"><span class="chip">Jira</span><span class="chip">Trello</span><span class="chip">Asana</span></div>
+        </div>
+        <div class="skill-cat">
+          <h4>Microsoft Office</h4>
+          <div class="chip-row"><span class="chip">Excel</span><span class="chip">Word</span><span class="chip">PowerPoint</span></div>
+        </div>
+        <div class="skill-cat">
+          <h4>Technical</h4>
+          <div class="chip-row"><span class="chip">Python</span><span class="chip">C</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">MySQL</span></div>
+        </div>
+      </div>
+      <div>
+        <ul class="comp-list">
+          <li>Project Coordination <span class="tag">CORE</span></li>
+          <li>Team Leadership &amp; Management <span class="tag">CORE</span></li>
+          <li>Quality Assurance &amp; QC <span class="tag">CORE</span></li>
+          <li>Client Requirement Analysis <span class="tag">CORE</span></li>
+          <li>Performance Monitoring &amp; Reporting <span class="tag">CORE</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="publication reveal">
+    <h2 class="head">Publication &amp; Final Year Project</h2>
+    <div class="pub-card">
+      <span class="cite-no">[1]</span>
+      <h3>Enhancement of Secure Routing Protocol for Data Transmission in Smart Environment</h3>
+      <p>International Journal of Science &amp; Engineering Development Research (IJSDR), Vol. 8, Issue 4, April 2023.</p>
+    </div>
+    <div class="project-card">
+      <h3>Final Year Project</h3>
+      <p>Designed a secure routing protocol for data transmission in smart environments using an enhanced Red Fox Optimization (RFO) algorithm — a meta-heuristic technique modeled on red fox hunting behavior — to select cluster heads and the most secure path among candidates based on best-fitness scoring.</p>
+    </div>
+  </section>
+
+  <section class="education reveal">
+    <h2 class="head">Education</h2>
+    <div class="edu-row">
+      <div>Bachelor of Technology, Information Technology<div class="sc">K.L.N College of Engineering</div></div>
+      <div class="grade">CGPA 8.88 · 2023</div>
+    </div>
+    <div class="edu-row">
+      <div>Higher Secondary Certificate (HSC)<div class="sc">Holy Family Girls Higher Secondary School</div></div>
+      <div class="grade">83% · 2019</div>
+    </div>
+    <div class="edu-row">
+      <div>SSLC<div class="sc">Holy Family Girls Higher Secondary School, Madurai</div></div>
+      <div class="grade">95.6% · 2017</div>
+    </div>
+  </section>
+
+</main>
+
+<section class="contact reveal" style="border-top:1px solid var(--rule);">
+  <div class="rail">
+    <div class="eyebrow">Correspondence</div>
+    <h2 class="head">Let's talk shop.</h2>
+    <div class="contact-grid">
+      <a class="line" href="mailto:deepikakutty.td2001@gmail.com">deepikakutty.td2001@gmail.com</a>
+      <a class="line" href="tel:+918124949800">+91 81249 49800</a>
+      <a class="line" href="Deepika-Resume.pdf" download>Download Résumé (PDF) ↓</a>
+    </div>
+  </div>
+</section>
+
+<footer>DEEPIKA T · RESEARCH &amp; JOURNAL OPERATIONS · TAMIL / ENGLISH</footer>
+
+<script>
+  
+  const dot = document.querySelector('.cur-dot');
+  const ring = document.querySelector('.cur-ring');
+  let mx = window.innerWidth/2, my = window.innerHeight/2;
+  let rx = mx, ry = my;
+  const isTouch = matchMedia('(hover:none), (pointer:coarse)').matches;
+
+  if(isTouch){ document.body.classList.add('touch'); }
+
+  if(!isTouch){
+    window.addEventListener('mousemove', (e)=>{
+      mx = e.clientX; my = e.clientY;
+      dot.style.left = mx+'px'; dot.style.top = my+'px';
+    });
+
+    function loop(){
+      rx += (mx-rx)*0.16;
+      ry += (my-ry)*0.16;
+      ring.style.left = rx+'px'; ring.style.top = ry+'px';
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    document.querySelectorAll('a, .btn').forEach(el=>{
+      el.addEventListener('mouseenter', ()=> ring.classList.add('link'));
+      el.addEventListener('mouseleave', ()=> ring.classList.remove('link'));
+    });
+  }
+
+ 
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); } });
+  }, {threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
